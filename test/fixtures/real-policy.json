@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "defaults": { "action": "ask", "message": "No fixture rule covers this operation.", "redirectPolicy": "none" },
+  "redirectPolicies": { "none": { "redirects": { "none": true }, "paths": { "none": true } } },
+  "profiles": [
+    {
+      "id": "git", "executables": ["git"], "analyzer": "generic-v1", "options": {},
+      "rules": [
+        {
+          "id": "git/status", "action": "allow",
+          "match": {
+            "classification": "complete", "arguments": { "exact": ["status"] },
+            "options": { "none": true }, "environment": { "none": true },
+            "paths": { "none": true }, "facts": { "none": true }, "nestedParts": { "none": true }
+          }
+        },
+        {
+          "id": "git/no-push", "action": "deny", "message": "Push is denied by the integration fixture.",
+          "match": { "arguments": { "prefix": ["push"] } }
+        }
+      ]
+    },
+    {
+      "id": "gh", "executables": ["gh"], "analyzer": "generic-v1",
+      "options": {
+        "owner": { "aliases": ["--owner"], "arity": 1 },
+        "limit": { "aliases": ["--limit"], "arity": 1 },
+        "format": { "aliases": ["--format"], "arity": 1 }
+      },
+      "rules": [
+        {
+          "id": "gh/list", "action": "allow",
+          "match": {
+            "classification": "complete", "arguments": { "exact": ["project", "item-list", "1"] },
+            "options": { "allowed": [
+              { "option": "owner", "required": true, "repeatable": false, "values": { "each": { "oneOf": ["agent-guardrails"] } } },
+              { "option": "limit", "required": true, "repeatable": false, "values": { "each": { "oneOf": ["200"] } } },
+              { "option": "format", "required": true, "repeatable": false, "values": { "each": { "oneOf": ["json"] } } }
+            ] },
+            "environment": { "none": true }, "paths": { "none": true },
+            "facts": { "none": true }, "nestedParts": { "none": true }
+          }
+        }
+      ]
+    }
+  ]
+}
