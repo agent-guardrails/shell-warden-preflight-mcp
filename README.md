@@ -10,10 +10,26 @@ Tracking: https://github.com/agent-guardrails/.github/issues/51.
 The [proposed design](https://github.com/agent-guardrails/docs/blob/issue-51-preflight-mcp/design/shell-warden-preflight-mcp.md)
 defines the interface and outstanding acceptance checks.
 
-## Install from a checkout
+## Installation
 
 Requires Node.js 24 or later on a POSIX platform and a separately installed
 Shell Warden supporting policy v4, letter v1, and verdict v3.
+
+### npm package
+
+The public npm package name is `@agent-guardrails/shell-warden-preflight-mcp`.
+Once version `0.1.0` is published, install it with:
+
+```sh
+npm install --global @agent-guardrails/shell-warden-preflight-mcp@0.1.0
+```
+
+The executable remains `shell-warden-preflight-mcp`; the npm scope does not
+change the MCP server name or the `check_shell` method. Configure an absolute
+path to the installed executable, with the same checker and policy arguments
+shown below. Do not download packages at server launch.
+
+### Install from a checkout
 
 ```sh
 npm ci

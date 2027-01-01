@@ -1,6 +1,10 @@
 {
-  "name": "shell-warden-preflight-mcp",
+  "name": "@agent-guardrails/shell-warden-preflight-mcp",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "description": "Advisory stdio MCP server for the operator-installed Shell Warden checker",
   "type": "module",
   "repository": {
