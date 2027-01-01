@@ -5,7 +5,7 @@ Shell Warden executable with your policy files**, without running the proposed
 command. It does not bundle or download a checker or introduce another policy
 evaluator.
 
-**Development status:** initial implementation; not a published release.
+**Version:** 0.1.0. npm publication is performed by the release workflow below.
 Tracking: https://github.com/agent-guardrails/.github/issues/51.
 The [proposed design](https://github.com/agent-guardrails/docs/blob/issue-51-preflight-mcp/design/shell-warden-preflight-mcp.md)
 defines the interface and outstanding acceptance checks.
@@ -18,7 +18,7 @@ Shell Warden supporting policy v4, letter v1, and verdict v3.
 ### npm package
 
 The public npm package name is `@agent-guardrails/shell-warden-preflight-mcp`.
-Once version `0.1.0` is published, install it with:
+Install the published version with:
 
 ```sh
 npm install --global @agent-guardrails/shell-warden-preflight-mcp@0.1.0
@@ -154,6 +154,24 @@ and unknown fields. Eight checks may be admitted concurrently; excess calls
 fail without queuing. The deadline is two seconds including pin verification,
 with a 250 ms termination grace. Cancellation and shutdown stop admitted
 checker work; a late result cannot turn a failure into `allow`.
+
+## Publishing a release
+
+Configure the npm Trusted Publisher for this GitHub repository with workflow
+filename `publish.yml` and no environment. Publication uses GitHub OIDC and
+provenance; no long-lived npm token is required.
+
+After the release commit passes CI on `main`, create a tag `vX.Y.Z` at that
+commit and publish its GitHub Release. The tag must match `package.json`'s
+version. The workflow checks out the tag, verifies the package identity,
+installs dependencies, runs typecheck and tests (including the build), inspects
+the package, and publishes it to npm. The compiled CLI and local schemas are
+included; the external Shell Warden checker is not.
+
+A maintainer can also dispatch `publish.yml` with an existing tag. Do this only
+when its version has not already been published: npm versions cannot be
+overwritten. A GitHub Release alone does not prove npm publication; confirm
+that the workflow's publish step succeeded before announcing availability.
 
 ## Development and verification
 

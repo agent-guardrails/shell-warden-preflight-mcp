@@ -1,0 +1,58 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag (vX.Y.Z)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org/
+
+      - name: Verify release identity
+        run: |
+          node -e '
+            const pkg = require("./package.json");
+            const tag = process.env.RELEASE_TAG;
+            if (pkg.name !== "@agent-guardrails/shell-warden-preflight-mcp" || tag !== `v${pkg.version}`) {
+              console.error(`Release ${tag} does not match ${pkg.name}@${pkg.version}`);
+              process.exit(1);
+            }
+            console.log(`Publishing ${pkg.name}@${pkg.version}`);
+          '
+
+      # Trusted publishing requires npm >= 11.5.1; no NPM_TOKEN is used.
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+        env:
+          TMPDIR: ${{ runner.temp }}
+      - run: npm pack --dry-run --ignore-scripts
+      - run: npm publish --access public --provenance
