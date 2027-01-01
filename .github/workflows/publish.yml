@@ -54,5 +54,11 @@ jobs:
       - run: npm test
         env:
           TMPDIR: ${{ runner.temp }}
-      - run: npm pack --dry-run --ignore-scripts
-      - run: npm publish --access public --provenance
+      - name: Verify and publish the release archive
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tarball="$RUNNER_TEMP/agent-guardrails-shell-warden-preflight-mcp-${RELEASE_TAG#v}.tgz"
+          PACKAGE_TARBALL="$tarball" npm run test:package
+          npm publish "$tarball" --access public --provenance

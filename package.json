@@ -1,6 +1,6 @@
 {
   "name": "@agent-guardrails/shell-warden-preflight-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -12,7 +12,7 @@
     "url": "git+https://github.com/agent-guardrails/shell-warden-preflight-mcp.git"
   },
   "bin": {
-    "shell-warden-preflight-mcp": "./dist/cli.js"
+    "shell-warden-preflight-mcp": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -24,8 +24,10 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test --test-timeout=15000 test/*.test.mjs"
+    "test": "npm run build && node --test --test-timeout=15000 test/*.test.mjs",
+    "test:package": "node --test --test-timeout=120000 test/package/*.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0"
