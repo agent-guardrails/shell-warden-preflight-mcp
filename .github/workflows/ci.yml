@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run test:package
+        env:
+          TMPDIR: ${{ runner.temp }}
       - run: npm test
         env:
           TMPDIR: ${{ runner.temp }}

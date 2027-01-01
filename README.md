@@ -5,7 +5,7 @@ Shell Warden executable with your policy files**, without running the proposed
 command. It does not bundle or download a checker or introduce another policy
 evaluator.
 
-**Version:** 0.1.0. npm publication is performed by the release workflow below.
+**Version:** 0.1.1. npm publication is performed by the release workflow below.
 Tracking: https://github.com/agent-guardrails/.github/issues/51.
 The [proposed design](https://github.com/agent-guardrails/docs/blob/issue-51-preflight-mcp/design/shell-warden-preflight-mcp.md)
 defines the interface and outstanding acceptance checks.
@@ -21,7 +21,7 @@ The public npm package name is `@agent-guardrails/shell-warden-preflight-mcp`.
 Install the published version with:
 
 ```sh
-npm install --global @agent-guardrails/shell-warden-preflight-mcp@0.1.0
+npm install --global @agent-guardrails/shell-warden-preflight-mcp@0.1.1
 ```
 
 The executable remains `shell-warden-preflight-mcp`; the npm scope does not
@@ -164,9 +164,12 @@ provenance; no long-lived npm token is required.
 After the release commit passes CI on `main`, create a tag `vX.Y.Z` at that
 commit and publish its GitHub Release. The tag must match `package.json`'s
 version. The workflow checks out the tag, verifies the package identity,
-installs dependencies, runs typecheck and tests (including the build), inspects
-the package, and publishes it to npm. The compiled CLI and local schemas are
-included; the external Shell Warden checker is not.
+installs dependencies, runs typecheck and tests, then creates the release
+archive. The `prepack` lifecycle builds the compiled CLI before packaging.
+The workflow installs that archive into a clean temporary prefix and verifies
+MCP startup through the installed executable before publishing the same
+archive to npm. The compiled CLI and local schemas are included; the external
+Shell Warden checker is not.
 
 A maintainer can also dispatch `publish.yml` with an existing tag. Do this only
 when its version has not already been published: npm versions cannot be
@@ -178,6 +181,7 @@ that the workflow's publish step succeeded before announcing availability.
 ```sh
 npm ci
 npm run typecheck
+npm run test:package
 npm test
 npm run build
 npm pack --dry-run
@@ -188,6 +192,12 @@ handling, and shared verdict conformance vectors. Test temporary directories
 require an existing, non-empty `TMPDIR`; no repository or `/tmp` fallback is
 used. Genuine-checker and installed OpenCode/Code Mode verification are separate
 acceptance checks: unit tests alone do not prove them.
+
+`npm run test:package` packs the project, installs it with lifecycle scripts
+disabled into a temporary prefix, and checks the installed CLI's MCP
+initialization and tool interface. CI runs it before the other build steps to
+verify packing from a clean checkout. Set `PACKAGE_TARBALL` to an existing
+archive to check that exact artifact instead of packing the checkout.
 
 Run the opt-in genuine-checker comparison with explicit local paths:
 
