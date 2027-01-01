@@ -1,0 +1,428 @@
+{
+  "upstream": {
+    "hook": {
+      "repository": "https://github.com/agent-guardrails/opencode-shell-warden-hook",
+      "commit": "09c2c55018987110dac482ca217ba7b3bff812e2"
+    },
+    "docs": {
+      "repository": "https://github.com/agent-guardrails/docs",
+      "commit": "72672447d9a816596338bfe44a7a4fdd1e2b1501"
+    }
+  },
+  "files": [
+    {
+      "upstream": "hook",
+      "source": "src/types.ts",
+      "path": "src/vendor/types.ts",
+      "sha256": "23531fc949aad6a1a037a0dd48bb7bcbe4d0a6dbc074cf181ef76b4dcb2ccdc1"
+    },
+    {
+      "upstream": "hook",
+      "source": "src/verdict-v3.ts",
+      "path": "src/vendor/verdict-v3.ts",
+      "sha256": "2d1bba620cbe2948fdb9132ad475315310251627f9ab49b3ccfe52a320c8d20f"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/shell-warden-preflight.input.schema.json",
+      "path": "schemas/shell-warden-preflight.input.schema.json",
+      "sha256": "3d616491604a08f8a52e20adf1b641a4fb824879e910adb76db1bf02f918acdd"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/shell-warden-preflight.output.schema.json",
+      "path": "schemas/shell-warden-preflight.output.schema.json",
+      "sha256": "7bd993b880e26428ad3eeba1fc96bb445bb6eee966189d8ab7e4f6d146202546"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/shell-warden.letter.v1.schema.json",
+      "path": "schemas/shell-warden.letter.v1.schema.json",
+      "sha256": "8d67330c81385e3dd66536b28807caccc162a4bd5614fd64c45f9dff9193ad99"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/shell-warden.verdict.v3.schema.json",
+      "path": "schemas/shell-warden.verdict.v3.schema.json",
+      "sha256": "d14673f463cdba8852c927f0716696940ab15580776a5f2d903d5ba8241280d1"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/manifest.json",
+      "path": "test/fixtures/verdict-v3/manifest.json",
+      "sha256": "6316874be9d67a87fc94f404f18779b7c643320e952c40848f8c65b03ffef167"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/ask-emitted-vote.json",
+      "path": "test/fixtures/verdict-v3/valid/ask-emitted-vote.json",
+      "sha256": "8a31b76efa2cf7d4b2e40bdf04cb6d0994e56f93230f97be7243323e2ee56eff"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/ask-only-allow-votes.json",
+      "path": "test/fixtures/verdict-v3/valid/ask-only-allow-votes.json",
+      "sha256": "3fa272e34b2cdcd6dd7003d2d3844452ebcd3e17fb8caa718d66e1b1826ca25d"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/invalid-ask-plus-static-allow.json",
+      "path": "test/fixtures/verdict-v3/valid/invalid-ask-plus-static-allow.json",
+      "sha256": "5228a67085ea1ee5a70b9b1426542ab2540fa59baa055fa405952e5af2755ac4"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/invalid-raw-ask-emitted-ask-vote.json",
+      "path": "test/fixtures/verdict-v3/valid/invalid-raw-ask-emitted-ask-vote.json",
+      "sha256": "e98ce09ff421a289df0d186d06bb5ecd1f6cacf94799fce9ce5569b967f6b2b6"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/invalid-raw-ask.json",
+      "path": "test/fixtures/verdict-v3/valid/invalid-raw-ask.json",
+      "sha256": "11abda8e380e947a7b9295497dcf219837009fcba952b48192ae561af51b8e7f"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/invalid-raw-deny.json",
+      "path": "test/fixtures/verdict-v3/valid/invalid-raw-deny.json",
+      "sha256": "338de55199849ce8f4673c2f9038ea7fabeaedf8106639ecf2c7703fc99ccbb4"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/opaque-complete-reason.json",
+      "path": "test/fixtures/verdict-v3/valid/opaque-complete-reason.json",
+      "sha256": "e0c3b88d05f64b24fea77923383d85599d6d273a1dfb61256aa2214f9130c513"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/opaque-raw-ask.json",
+      "path": "test/fixtures/verdict-v3/valid/opaque-raw-ask.json",
+      "sha256": "24cfd3683e072d75c5b7bad378d8186b3324d1389087accb535869143cbed00f"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/parameter-allow-other-rejected.json",
+      "path": "test/fixtures/verdict-v3/valid/parameter-allow-other-rejected.json",
+      "sha256": "090e64cbce6adb33e54b8cd544d3523ba76420dc38e4959029b57e077f024c51"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/parameter-allow.json",
+      "path": "test/fixtures/verdict-v3/valid/parameter-allow.json",
+      "sha256": "a21f029202b12f6be8f1081208ba071ac6074a1c0389c010c871334ee2257532"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/predicate-unknown-ask.json",
+      "path": "test/fixtures/verdict-v3/valid/predicate-unknown-ask.json",
+      "sha256": "5921b7a655612b97e48a24b9ed8e46935c5046f58b716518d245c9f264995b10"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/predicate-unknown-truncated.json",
+      "path": "test/fixtures/verdict-v3/valid/predicate-unknown-truncated.json",
+      "sha256": "e553fb5d8277d740679015c1c0de899c8e61906a5d490b41efd67f381b4867c7"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/static-argv-allow.json",
+      "path": "test/fixtures/verdict-v3/valid/static-argv-allow.json",
+      "sha256": "b094bcf87caf6593dc36814e8d89c4e190a0a648ed2eb10c9a9fdf416a5a1c90"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/truncated-complete-anchor.json",
+      "path": "test/fixtures/verdict-v3/valid/truncated-complete-anchor.json",
+      "sha256": "a8fa97060c9836871a74a18eedcd5385473db2d94ff01ed8df2631389749606c"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/truncated-invalid-anchor.json",
+      "path": "test/fixtures/verdict-v3/valid/truncated-invalid-anchor.json",
+      "sha256": "6a4e361d336763ff12f75d2c551737225492cb0f54ad37dea61aa02cc84e0911"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/truncated-opaque-anchor.json",
+      "path": "test/fixtures/verdict-v3/valid/truncated-opaque-anchor.json",
+      "sha256": "f3ef1821143931d630407b24518ba34bfa24313b215fc32018bc2a1b20e932bf"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/valid/utf8-rule-id-order.json",
+      "path": "test/fixtures/verdict-v3/valid/utf8-rule-id-order.json",
+      "sha256": "1698e38119ee783de8966ab6d624240864ace0565c352bb38751876923ac51b4"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/arbitrary-diagnostic-property.json",
+      "path": "test/fixtures/verdict-v3/invalid/arbitrary-diagnostic-property.json",
+      "sha256": "eff9274dc89dd16eb5c8cf210cd1eb41035aa34a2efd787fbd917d39da40e85f"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/ask-rule-id-without-ask-vote.json",
+      "path": "test/fixtures/verdict-v3/invalid/ask-rule-id-without-ask-vote.json",
+      "sha256": "271a0efc2a839aad84ca9d7c66564e6e6bb4f251522139591b320e308e7b1170"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/attribution-no-reason.json",
+      "path": "test/fixtures/verdict-v3/invalid/attribution-no-reason.json",
+      "sha256": "41a46485bec9116285077ccce7e8d343b49ebc62698c61066120768135e8c0bc"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/contradictory-allow-deny-vote.json",
+      "path": "test/fixtures/verdict-v3/invalid/contradictory-allow-deny-vote.json",
+      "sha256": "c01584724f8d7327bf2e05bee4cf4dfdbfc918a28e6225b49e56f7183d4c42af"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/duplicate-command-index.json",
+      "path": "test/fixtures/verdict-v3/invalid/duplicate-command-index.json",
+      "sha256": "9d6e4f561ba39abfd1b81204885fafc56f035a787dd8cbd8c91383c0ceca05a7"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/facts-evidence-inconsistent.json",
+      "path": "test/fixtures/verdict-v3/invalid/facts-evidence-inconsistent.json",
+      "sha256": "7b90ed657266fbbb9dbd4812fb5458e1603d326f904fd84819ebdc6166ba2d40"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/foreign-invocation-id.json",
+      "path": "test/fixtures/verdict-v3/invalid/foreign-invocation-id.json",
+      "sha256": "92ffbf8de6cf084da772701b1c44f249a35a31dfd7c38f214db6856c327b2bc3"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/inconsistent-aggregate.json",
+      "path": "test/fixtures/verdict-v3/invalid/inconsistent-aggregate.json",
+      "sha256": "d3ce1e37832dd1cabcd452ccd49d30aafee23a50dd816619d12b3fd46764ec40"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/invalid-allow.json",
+      "path": "test/fixtures/verdict-v3/invalid/invalid-allow.json",
+      "sha256": "d33e5e79f04f6cec126958092d98127c71b3416e4ca441eacd11ca5b12c91cc3"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/invalid-evidence-complete-only.json",
+      "path": "test/fixtures/verdict-v3/invalid/invalid-evidence-complete-only.json",
+      "sha256": "d38d76747315b7366c9b65f5bc0a00a748e207b43611ae96a93508285c7dcc48"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/malformed-classification-type.json",
+      "path": "test/fixtures/verdict-v3/invalid/malformed-classification-type.json",
+      "sha256": "b4aec91ebb4216b25c9e0d7b279a254b557d3606e10bd28a104f26687e5e7754"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-aggregate-deny-message.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-aggregate-deny-message.json",
+      "sha256": "b15488e89309d33fd92ce756bb0d411b2d5d7b4ddf9fa72c9124f87780acbf65"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-classification.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-classification.json",
+      "sha256": "18fcad00b821b7a7d1da0682c1cf9e7b2e5b911b2e583c398b377fd88b263406"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-command-index.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-command-index.json",
+      "sha256": "cb594e0eb4544f5c5bf751b653bc193ee7cdfaaa91d201a7cc63cf08807d1b11"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-deny-rule-id.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-deny-rule-id.json",
+      "sha256": "48401bf624ff94d6c7778ac4348981c143935f594833a9a9d3fc1a72e2af1208"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-match.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-match.json",
+      "sha256": "d122ece29f6bc735efaeaa57d0b2739129c6e79dd5d453f2acce50f2a8e02307"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/missing-uncertain-field.json",
+      "path": "test/fixtures/verdict-v3/invalid/missing-uncertain-field.json",
+      "sha256": "a2841ca2b6b16ccd89db217ad7df8a1b03d94274bdb67cb84bf45390cc22d974"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/non-contiguous-command-index.json",
+      "path": "test/fixtures/verdict-v3/invalid/non-contiguous-command-index.json",
+      "sha256": "239b9ddadc070e92d79c523e5f2b37c5d7f0834445e3f15a2c74ffeaa3a84044"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/non-string-protocol.json",
+      "path": "test/fixtures/verdict-v3/invalid/non-string-protocol.json",
+      "sha256": "7c47ad2935c9342be40679ecc0282fe9f1dbd978aa39fbe5422cc2fcc17b35bc"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/null-facts.json",
+      "path": "test/fixtures/verdict-v3/invalid/null-facts.json",
+      "sha256": "9468ff3de99fd3f9367a0797e2dbb9f5b27c7667bb784be1dac62bc1ac3ad936"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/opaque-argv.json",
+      "path": "test/fixtures/verdict-v3/invalid/opaque-argv.json",
+      "sha256": "ad73dbea8777178de3ea46cc6db7ffb8867d5c0841be143efba5b4b9de1f38c3"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/opaque-raw-allow.json",
+      "path": "test/fixtures/verdict-v3/invalid/opaque-raw-allow.json",
+      "sha256": "0ee9dcea40a1dcfc209ed5e31d454f1c91b94110da5ce87e57f7bb73d1c22532"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/out-of-range-command-index.json",
+      "path": "test/fixtures/verdict-v3/invalid/out-of-range-command-index.json",
+      "sha256": "816e638af25886ba5ec4181a83bb662695b9b068a681661432405ccf3321aeda"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-allow-evidence-not-complete-truncated.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-allow-evidence-not-complete-truncated.json",
+      "sha256": "8991f8eb0c30a35be0b9ab7bdad1135625741e34842f3db576efee31ccf9adbf"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-allow-evidence-not-complete.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-allow-evidence-not-complete.json",
+      "sha256": "d7aa709fde8eb18ead70552728dc4d31ffa33f076b0f9a04160d99bb0e7ae91d"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-argv.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-argv.json",
+      "sha256": "ed88405ca8c9e18737db194b05a1fa5e5ffa95114b6584d9198f246458c90be1"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-no-allow-vote.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-no-allow-vote.json",
+      "sha256": "245284a6160fbedaa135576b685da30c3df0d972c3ad4f634348ef73301aae5d"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-no-facts.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-no-facts.json",
+      "sha256": "58da160906417dcaceab0e930ad9b4ea7c0b7be27f2f56d0590765f8f7577038"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-rejected-coverage-not-aggregated.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-rejected-coverage-not-aggregated.json",
+      "sha256": "d4fc9404034d24b2453083ee92138ffaeed36a129925cf6c37b30bbb6736abe7"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-rejected-evidence-not-complete.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-rejected-evidence-not-complete.json",
+      "sha256": "a8cf7b7ed4ec5549457bcb92d042bc3630abcbe0707bb2eeecd890a7ea5816fb"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/parameter-runtime-literal.json",
+      "path": "test/fixtures/verdict-v3/invalid/parameter-runtime-literal.json",
+      "sha256": "c81a3d08c3bcd1c65cd788d17ff6745ba9b26234e977caf33014aaa10e87dec4"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/retired-v2.json",
+      "path": "test/fixtures/verdict-v3/invalid/retired-v2.json",
+      "sha256": "e21534683002bd1fb6fcc8f86298577dac165a3c19689bb83e4a6fd880acd342"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/rule-id-not-winning-vote.json",
+      "path": "test/fixtures/verdict-v3/invalid/rule-id-not-winning-vote.json",
+      "sha256": "19270cee448f7436d83feffc14211a9151a3ab78553605bc1160e978be22492a"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/static-allow-without-allow-vote.json",
+      "path": "test/fixtures/verdict-v3/invalid/static-allow-without-allow-vote.json",
+      "sha256": "bc62e562c4b0a45d6609dce6e326f3486fc6eedaccef1b848fd05bfd74c62801"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/static-raw.json",
+      "path": "test/fixtures/verdict-v3/invalid/static-raw.json",
+      "sha256": "c5bed8413e5d71d544fcaa4545767857c2cfe454a5750813dcf205ece6620648"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/static-structural-reason.json",
+      "path": "test/fixtures/verdict-v3/invalid/static-structural-reason.json",
+      "sha256": "c326d35dc31a730bfa54dea1c7ff99ed1dbe994872a8a951db62e003959eb063"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/truncated-static-unknown-option.json",
+      "path": "test/fixtures/verdict-v3/invalid/truncated-static-unknown-option.json",
+      "sha256": "0f783b7de4e62b96f9ef721f044dc796a9e9dcb061140a09be17e48d282a13b5"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-allow.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-allow.json",
+      "sha256": "3b032307e2d685f31fdfac3efe2b2a0cf83743628f065a5e19a4d4d3a6901df7"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-classification.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-classification.json",
+      "sha256": "dbab0b62b56ae6ae122414bcb433419a7e52ba7bf0dc9a28cafce69518760f23"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-false-winning-rule.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-false-winning-rule.json",
+      "sha256": "ad3785433350512c37cc8977670ed5fbee45c9e37ef597f531bdb7aa5d44e648"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-invalid-coordinate.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-invalid-coordinate.json",
+      "sha256": "e2d32f4b7545dffd7509705c2abb428e68963d964a3a2fc636f40cd705eb8b36"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-match.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-match.json",
+      "sha256": "acc6462a4b965cc9a1cb8ff6fdefe1bce0a38aa8750ae669e9c572f9fe519555"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-no-attribution.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-no-attribution.json",
+      "sha256": "fe62497be8ea8046be27cad1ab6f68b8147ddc9696a1dafe97601a87421bef23"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/unknown-protocol.json",
+      "path": "test/fixtures/verdict-v3/invalid/unknown-protocol.json",
+      "sha256": "5b9c64998b3f6c143f246978a8d039f9bc3b36d5caa4d3a761fab9bb770940db"
+    },
+    {
+      "upstream": "docs",
+      "source": "schemas/fixtures/shell-warden.verdict.v3/invalid/v1-flat-response-rejected.json",
+      "path": "test/fixtures/verdict-v3/invalid/v1-flat-response-rejected.json",
+      "sha256": "be6893775362650b07147ef0273805f99c6c373018ad8faec5f2b3752d3e5d83"
+    }
+  ]
+}

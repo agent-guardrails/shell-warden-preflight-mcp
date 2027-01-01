@@ -1,0 +1,36 @@
+{
+  "name": "shell-warden-preflight-mcp",
+  "version": "0.1.0",
+  "description": "Advisory stdio MCP server for the operator-installed Shell Warden checker",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agent-guardrails/shell-warden-preflight-mcp.git"
+  },
+  "bin": {
+    "shell-warden-preflight-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test --test-timeout=15000 test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "24.10.1",
+    "ajv": "8.21.0",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}
