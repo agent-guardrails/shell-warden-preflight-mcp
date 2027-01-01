@@ -76,29 +76,127 @@ for (const [condition, stop] of [
   })
 }
 
-test("a ninth request is never spawned, including while a cancelled checker has not closed", async (t) => {
+// Delay only delivery of close to the server. The child still receives real
+// signals, exits, and has its pipes closed by Node and the server as usual.
+async function gateCheckerCloses(fixture) {
+  const gate = fixture.path("close-release")
+  const preload = fixture.path("gate-checker-close.mjs")
+  await writeFile(gate, "")
+  await writeFile(preload, `
+    import childProcess from "node:child_process"
+    import { appendFileSync, readFileSync, watch } from "node:fs"
+    import { syncBuiltinESMExports } from "node:module"
+    const record = (data) => appendFileSync(${JSON.stringify(fixture.capture)}, JSON.stringify(data) + "\\n")
+    const pending = new Map()
+    let release = ""
+    const gate = ${JSON.stringify(gate)}
+    const watcher = watch(gate, () => {
+      const target = readFileSync(gate, "utf8")
+      if (!target) return
+      release = target
+      if (release === "all") watcher.close()
+      for (const [pid, deliver] of pending) {
+        if (release === "all" || release === String(pid)) {
+          pending.delete(pid)
+          deliver()
+        }
+      }
+    }).unref()
+    const spawn = childProcess.spawn
+    childProcess.spawn = function (exe, ...args) {
+      const child = spawn(exe, ...args)
+      if (exe !== ${JSON.stringify(fixture.checker)}) return child
+      const pid = child.pid
+      record({ event: "spawn", pid })
+      if (release) return child // The retry is not part of the held batch.
+      const emit = child.emit.bind(child)
+      child.emit = function (event, ...args) {
+        if (event !== "close" || release === "all" || release === String(pid)) return emit(event, ...args)
+        pending.set(pid, () => {
+          emit(event, ...args)
+          record({ event: "close-delivered", pid })
+        })
+        const [code, signal] = args
+        record({ event: "close-held", pid, code, signal })
+        return true
+      }
+      return child
+    }
+    syncBuiltinESMExports()
+  `)
+  return {
+    nodeArgs: ["--import", pathToFileURL(preload).href],
+    release: (pid) => writeFile(gate, String(pid)),
+    releaseAll: () => writeFile(gate, "all"),
+  }
+}
+
+test("a ninth request is rejected until an admitted checker's close is delivered", async (t) => {
   const fixture = await makeFixture(t)
+  const gate = await gateCheckerCloses(fixture)
   await fixture.settings({ stall: true })
-  const wire = rawWire(t, fixture.args)
-  await initialize(wire)
-  wire.send(Array.from({ length: 8 }, (_, position) => request(position + 2)).join(""))
-  const admitted = requests(await fixture.waitFor((records) => requests(records).length === 8))
+  const wire = rawWire(t, fixture.args, { nodeArgs: gate.nodeArgs })
+  const cancelledCommand = "fixture request to cancel"
+  const otherIds = Array.from({ length: 7 }, (_, index) => index + 3)
+  const spawns = (records) => records.filter(({ event }) => event === "spawn")
 
-  wire.send(request(10))
-  const firstBusy = await wire.next()
-  wire.send(cancel(2))
-  await fixture.waitFor(terminated)
-  wire.send(request(11))
-  const busyBeforeClose = await wire.next()
+  try {
+    await initialize(wire)
+    wire.send(request(2, cancelledCommand) + otherIds.map((id) => request(id)).join("") + request(10))
+    const admitted = requests(await fixture.waitFor((records) => requests(records).length >= 8))
+    assert.equal(admitted.length, 8)
+    const cancelled = admitted.find(({ letter }) => letter.commands[0].raw === cancelledCommand)
+    assert.ok(cancelled, "the checker received the request to cancel")
 
-  assert.equal(firstBusy.id, 10)
-  assertFailure(firstBusy.result, "busy")
-  assert.equal(busyBeforeClose.id, 11)
-  assertFailure(busyBeforeClose.result, "busy")
-  assert.deepEqual(requests(await fixture.records()), admitted)
-  wire.processHandle.stdin.end()
-  await wire.closed
-  for (const { pid } of admitted) assertNotRunning(pid)
+    wire.send(cancel(2))
+    const firstBusy = await wire.next()
+    assert.equal(firstBusy.id, 10)
+    assertFailure(firstBusy.result, "busy")
+
+    // Exercise the worst case for the harness: the cancelled checker and
+    // all seven timed-out checkers have terminated before the next request.
+    const closes = await fixture.waitFor((records) =>
+      admitted.every(({ pid }) => records.some((record) => record.event === "close-held" && record.pid === pid)))
+    assert.ok(closes.some(({ event, pid }) => event === "term" && pid === cancelled.pid),
+      "the cancelled checker received SIGTERM before being killed")
+    assert.deepEqual(closes.find(({ event, pid }) => event === "close-held" && pid === cancelled.pid),
+      { event: "close-held", pid: cancelled.pid, code: null, signal: "SIGKILL" })
+    for (const { pid } of admitted) assertNotRunning(pid)
+    const awaitingTimeout = new Set(otherIds)
+    while (awaitingTimeout.size > 0) {
+      const { id, result } = await wire.next()
+      assert.ok(awaitingTimeout.delete(id), `unexpected timeout reply to request ${id}`)
+      assertFailure(result, "timeout")
+    }
+
+    wire.send(request(11))
+    const busyBeforeClose = await wire.next()
+    assert.equal(busyBeforeClose.id, 11)
+    assertFailure(busyBeforeClose.result, "busy")
+    assert.equal(spawns(await fixture.records()).length, 8)
+
+    // Leave the timed-out attempts gated: only the cancelled slot can free up.
+    await fixture.settings({})
+    await gate.release(cancelled.pid)
+    await fixture.waitFor((records) =>
+      records.some(({ event, pid }) => event === "close-delivered" && pid === cancelled.pid))
+    wire.send(request(12, "fixture retry after cancelled close"))
+    const retry = await wire.next()
+
+    assert.equal(retry.id, 12)
+    assert.equal(retry.result.isError, false)
+    assert.equal(retry.result.structuredContent.evaluation.result.verdict, "allow")
+    assert.equal(spawns(await fixture.records()).length, 9)
+  } finally {
+    try {
+      await gate.releaseAll()
+    } finally {
+      wire.processHandle.stdin.end()
+      await wire.closed
+    }
+  }
+  assert.deepEqual(await wire.closed, [0, null])
+  assert.deepEqual(await wire.remaining(), [])
 })
 
 test("an exited checker holds its slot until its inherited stdout pipe closes", async (t) => {
